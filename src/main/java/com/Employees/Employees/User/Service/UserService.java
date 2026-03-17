@@ -10,6 +10,7 @@ import com.Employees.Employees.User.Entity.User;
 import com.Employees.Employees.Designation.Repository.DesignationRepository;
 import com.Employees.Employees.User.Repository.UserRepository;
 import com.Employees.Employees.Role.Repository.RoleRepository;
+//import jdk.internal.classfile.ClassModel;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -18,7 +19,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class UserService {
+public class UserService  {
 
     @Autowired
     private UserRepository userRepository;
@@ -73,9 +74,11 @@ public class UserService {
 
         // Entity TO Response DTO convert
         UserResponseDTO response = modelMapper.map(saved, UserResponseDTO.class);
+        response.setId(saved.getId());
+        response.setName(saved.getName());
         response.setRoleId(saved.getRole().getId());
         if (saved.getDesignation() != null) {
-            response.setDesignation(String.valueOf(saved.getDesignation().getId()));
+            response.setDesignation(saved.getDesignation().getName());
         }
 
         return response;
@@ -96,9 +99,6 @@ public class UserService {
             throw new RuntimeException("User Not found with id : " + id);
         }
     }
-
-
-
 
     // UPDATE EMPLOYEE
     public UserResponseDTO Updateuser(Long id, UserUpdateDTO dto) {

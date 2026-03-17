@@ -1,4 +1,4 @@
-package com.Employees.Employees;
+package com.Employees.Employees.Holiday;
 
 import com.Employees.Employees.Exception.ResourceNotFoundException;
 import com.Employees.Employees.Holidays.DTO.HolidayRequestDTO;

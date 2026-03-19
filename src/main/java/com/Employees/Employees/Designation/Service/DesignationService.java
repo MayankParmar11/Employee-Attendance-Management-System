@@ -27,13 +27,16 @@ public class DesignationService {
     }
 
     //Create Designation
-   public DesignationResponseDTO CreateDesignation(DesignationRequestDTO dto){
+    public DesignationResponseDTO CreateDesignation(DesignationRequestDTO dto){
+
+        if(dto == null){
+            throw new IllegalArgumentException("DTO cannot be null");
+        }
+
         Designation designation = modelMapper.map(dto , Designation.class);
-
         Designation saved = designation_Repository.save(designation);
-
         return modelMapper.map(saved , DesignationResponseDTO.class);
-   }
+    }
 
     @Transactional(readOnly = true)
     public List<DesignationResponseDTO> getAll(){
@@ -56,16 +59,19 @@ public class DesignationService {
     //GET By ID
     public DesignationResponseDTO getById(Long id){
 
-        Designation designation ;
+        if (id == null) {
+            throw new IllegalArgumentException("Id cannot be null");
+        }
 
         Optional<Designation> optionalDesignation = designation_Repository.findById(id);
 
-        if (optionalDesignation.isPresent()){
-             designation = optionalDesignation.get();
-         }else {
-             throw new RuntimeException("Designation Not Found With id: " + id);
-         }
+        Designation designation;
 
+        if (optionalDesignation.isPresent()){
+            designation = optionalDesignation.get();
+        } else {
+            throw new RuntimeException("Designation Not Found With id: " + id);
+        }
 
         DesignationResponseDTO dto = new DesignationResponseDTO();
         dto.setId(designation.getId());
@@ -76,38 +82,35 @@ public class DesignationService {
 
 
     public DesignationResponseDTO updateDesignation(Long id, DesignationRequestDTO dto) {
-        Designation designation ;
 
-
-        Optional<Designation> optionalDesignation = designation_Repository.findById(id);
-        if (optionalDesignation.isPresent()) {
-            designation = optionalDesignation.get();
-        } else {
-            throw new ResourceNotFoundException("Designation Not Found with id: " + id);
+        if (id == null) {
+            throw new IllegalArgumentException("ID cannot be null");
         }
+
+        if (dto == null) {
+            throw new IllegalArgumentException("DTO cannot be null");
+        }
+
+        Designation designation = designation_Repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Designation Not Found with id: " + id));
 
         designation.setName(dto.getName());
 
         Designation updated = designation_Repository.save(designation);
 
-        DesignationResponseDTO responseDTO = modelMapper.map(updated, DesignationResponseDTO.class);
-
-        return responseDTO;
+        return modelMapper.map(updated, DesignationResponseDTO.class);
     }
 
     public void delete(Long id){
 
-        Optional<Designation> optionalDesignation = designation_Repository.findById(id);
-
-        if (optionalDesignation.isPresent()) {
-
-           Designation designation = optionalDesignation.get();
-           designation_Repository.delete(designation);
-
-        } else {
-            throw new ResourceNotFoundException("Designation Not Found with id: " + id);
+        if (id == null) {
+            throw new IllegalArgumentException("ID cannot be null");
         }
-    }
 
+        Designation designation = designation_Repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Designation Not Found with id: " + id));
+
+        designation_Repository.delete(designation);
+    }
 
 }

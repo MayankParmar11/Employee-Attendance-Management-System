@@ -90,7 +90,7 @@ public class RoleService {
 
         Role update = roleRepository.save(role);
 
-        return modelMapper.map(role , RoleResponseDTO.class);
+        return modelMapper.map(update , RoleResponseDTO.class);
     }
 
     public void delete(Long id){
@@ -106,5 +106,6 @@ public class RoleService {
             throw new ResourceNotFoundException("Role Not Found With Id: " + id);
         }
     }
+
 
 }

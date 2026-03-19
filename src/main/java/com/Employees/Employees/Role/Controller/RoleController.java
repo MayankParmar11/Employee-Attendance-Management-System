@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 @RestController
-@RequestMapping("roles")
+@RequestMapping("/roles")
 public class RoleController {
 
     public final RoleService roleService;
@@ -43,7 +43,7 @@ public class RoleController {
     //UPDATE ROLE
     @PutMapping("/{id}")
     public ResponseEntity<RoleResponseDTO>
-        UpdateRole(@Valid @PathVariable Long id , @RequestBody RoleRequestDTO request){
+        UpdateRole(@Valid @PathVariable Long id , @Valid @RequestBody RoleRequestDTO request){
 
         return ResponseEntity.ok(roleService.UpdateRole(id , request));
     }

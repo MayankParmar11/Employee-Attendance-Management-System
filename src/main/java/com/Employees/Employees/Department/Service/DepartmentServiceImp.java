@@ -30,12 +30,15 @@ public class DepartmentServiceImp implements DepartmentService{
     @Override
     public DepartmentResponseDTO CreateDepartment(DepartmentRequestDTO dto) {
 
-        Department department = modelMapper.map(dto , Department.class);
+        if (dto == null) {
+            throw new IllegalArgumentException("Department DTO cannot be null");
+        }
+
+        Department department = modelMapper.map(dto, Department.class);
 
         Department saved = departmentRepository.save(department);
 
-        return modelMapper.map(saved , DepartmentResponseDTO.class);
-
+        return modelMapper.map(saved, DepartmentResponseDTO.class);
     }
 
 
@@ -92,7 +95,7 @@ public class DepartmentServiceImp implements DepartmentService{
 
     @Override
     public void deleteDepartment(Long id) {
-        Department department = null;
+        Department department ;
         Optional<Department> optionalDepartment = departmentRepository.findById(id);
 
         if (optionalDepartment.isPresent()){
@@ -104,4 +107,8 @@ public class DepartmentServiceImp implements DepartmentService{
 
         departmentRepository.delete(department);
     }
+
+
+
+
 }

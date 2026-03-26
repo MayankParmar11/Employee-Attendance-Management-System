@@ -6,6 +6,7 @@ import com.Employees.Employees.Attendance.DTO.AttendanceResponseDTO;
 import com.Employees.Employees.Attendance.DTO.StatisticsResponseDTO;
 import com.Employees.Employees.Attendance.Entity.AttendanceEntity;
 import com.Employees.Employees.Attendance.Repository.AttendanceRepository;
+import com.Employees.Employees.Exception.AlreadyMarkedException;
 import com.Employees.Employees.Exception.ResourceNotFoundException;
 import com.Employees.Employees.Holidays.Entity.Holiday;
 import com.Employees.Employees.Holidays.Service.HolidayService;
@@ -62,8 +63,9 @@ public class AttendanceService {
         Optional<AttendanceEntity> existingAttendance = attendanceRepository
                 .findByUserIdAndAttendanceDate(request.getUserId(), request.getAttendanceDate());
 
+
         if (existingAttendance.isPresent()) {
-            throw new RuntimeException("Attendance is already marked for this date.");
+            throw new AlreadyMarkedException("Already Marked");
         }
 
         // Convert DTO to Entity using ModelMapper

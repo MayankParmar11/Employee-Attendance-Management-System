@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/designations")
+@RequestMapping("/designation")
 public class DesignationController {
 
     public final DesignationService designationService;
@@ -21,7 +21,7 @@ public class DesignationController {
     }
 
     //CREATE Designation
-    @PostMapping("/{Create}")
+    @PostMapping("/create")
     public ResponseEntity<DesignationResponseDTO> CreateDesignation
         (@Valid @RequestBody DesignationRequestDTO request){
 
@@ -49,7 +49,7 @@ public class DesignationController {
     //UPDATE Designation
     @PutMapping("/{id}")
     public ResponseEntity<DesignationResponseDTO>
-        UpdateDesignation(@Valid @PathVariable Long id , @RequestBody DesignationRequestDTO request){
+        UpdateDesignation(@Valid @PathVariable Long id , @Valid @RequestBody DesignationRequestDTO request){
 
         return ResponseEntity.ok(designationService.updateDesignation(id, request));
     }

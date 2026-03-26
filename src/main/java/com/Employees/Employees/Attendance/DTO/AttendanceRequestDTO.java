@@ -1,18 +1,13 @@
 package com.Employees.Employees.Attendance.DTO;
 
 import com.Employees.Employees.Attendance.AttendanceStatus;
-import com.Employees.Employees.User.Entity.User;
-import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 @Data
@@ -45,7 +40,5 @@ public class AttendanceRequestDTO {
 
     @Size(max = 500 , message = "Remarks must be more than 500 characters.")
     private String remarks;
-
-
 
 }

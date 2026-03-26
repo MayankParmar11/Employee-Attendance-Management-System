@@ -4,14 +4,17 @@ import com.Employees.Employees.Department.DTO.DepartmentRequestDTO;
 import com.Employees.Employees.Department.DTO.DepartmentResponseDTO;
 import com.Employees.Employees.Department.Service.DepartmentService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("departments")
+@RequestMapping("department")
+@Validated
 public class DepartmentController {
 
     public final DepartmentService departmentService;
@@ -45,14 +48,14 @@ public class DepartmentController {
     //UPDATE DEPARTMENT
     @PutMapping("{id}")
     public ResponseEntity<DepartmentResponseDTO>
-        UpdateDepartment(@Valid @PathVariable Long id , @RequestBody DepartmentRequestDTO request){
+        UpdateDepartment(@Valid @PathVariable @Min(1) Long id , @Valid @RequestBody DepartmentRequestDTO request){
 
         return ResponseEntity.ok(departmentService.UpdateDepartment(id, request));
     }
 
     //DELETE DEPARTMENT
     @DeleteMapping("{id}")
-    public ResponseEntity<Void> deleteDepartment(@Valid @PathVariable Long id){
+    public ResponseEntity<Void> deleteDepartment(@Valid @PathVariable @Min(1) Long id){
 
         departmentService.deleteDepartment(id);
         return ResponseEntity.noContent().build();

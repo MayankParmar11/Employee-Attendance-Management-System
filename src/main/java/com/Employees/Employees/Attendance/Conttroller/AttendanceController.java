@@ -4,11 +4,10 @@ import com.Employees.Employees.Attendance.AttendanceStatus;
 import com.Employees.Employees.Attendance.DTO.AttendanceRequestDTO;
 import com.Employees.Employees.Attendance.DTO.AttendanceResponseDTO;
 import com.Employees.Employees.Attendance.DTO.StatisticsResponseDTO;
-
 import com.Employees.Employees.Attendance.Service.AttendanceService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
-
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -69,7 +68,7 @@ public class AttendanceController {
 
     @GetMapping("/user/{userId}/range")
     public ResponseEntity<List<AttendanceResponseDTO>> getAttendanceByDateRange(
-            @PathVariable Long userId,
+            @PathVariable @Min(1) Long userId,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
         List<AttendanceResponseDTO> responses = attendanceService.getAttendanceByDateRange(userId, startDate, endDate);
